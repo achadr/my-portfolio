@@ -20,7 +20,7 @@ type Props = {
 
 /**
  * The skill tree on phones: the same radial tree as on desktop, one level at a time.
- * First my photo and the three families around it; tapping a family zooms into it with its
+ * First my photo and the families around it; tapping a family zooms into it with its
  * skills in large pills; tapping a skill selects it (the section shows where it was used).
  */
 export default function SkillsTreeMobile({ selected, onSelect }: Props) {
@@ -52,8 +52,11 @@ export default function SkillsTreeMobile({ selected, onSelect }: Props) {
         )
     }, [family])
 
+    // four families take the corners, in the same places as on desktop; otherwise they share a circle
+    const familyAngle = (i: number) =>
+        skillGroups.length === 4 ? [-135, -45, 135, 45][i] : -90 + (i * 360) / skillGroups.length
     const families = skillGroups.map((g, i) => {
-        const a = ((-90 + i * 120) * Math.PI) / 180
+        const a = (familyAngle(i) * Math.PI) / 180
         return { g, x: r1(CX + Math.cos(a) * 112), y: r1(CY + Math.sin(a) * 112) }
     })
     // skills on an ellipse, wider than tall so the longer names fit at the sides

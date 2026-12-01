@@ -64,11 +64,20 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     id: "backend",
-    name: "Back-end, data & tooling",
+    name: "Back-end & data",
     short: "Back-end",
     color: "#059669",
     tagline: "APIs and databases that feed the interface.",
-    skills: ["Node.js", "MongoDB", "GraphQL", "Apollo", "Python", "Git", "Vitest"],
+    skills: ["Node.js", "Go", "Python", "GraphQL", "Apollo", "MongoDB"],
+  },
+  {
+    id: "tools",
+    name: "Tools",
+    short: "Tools",
+    color: "#0284c7",
+    tagline: "Test, package and ship, and speak the same language as the ops team.",
+    // this order keeps the labels apart in the tree
+    skills: ["GitHub Actions", "Docker", "Git", "Kubernetes", "Jest", "Cypress", "Vitest"],
   },
 ];
 

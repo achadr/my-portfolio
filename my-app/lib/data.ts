@@ -193,6 +193,10 @@ export const skillsData = [
   "GraphQL",
   "Apollo",
   "Python",
+  "Go",
+  "Docker",
+  "Kubernetes",
+  "GitHub Actions",
   "Framer Motion",
   "DeckGL",
   "Mapbox",
@@ -201,5 +205,7 @@ export const skillsData = [
   "Three.js",
   "React Three Fiber",
   "uPlot",
-  "Vitest"
+  "Vitest",
+  "Jest",
+  "Cypress"
 ] as const;
