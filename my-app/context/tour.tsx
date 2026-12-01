@@ -26,7 +26,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
         haloDelay: 1900,
     },
     {
-        text: "At Geotwin, in Paris from 2021 to 2024, I used it with DeckGL on a geospatial platform.",
+        text: "At Geotwin, in Paris from 2021 to 2025, I used it with DeckGL on a geospatial platform.",
         // index of the Geotwin entry in experiencesData
         show: { card: "career", experience: 1 },
         target: '[data-card="career"] [role="button"][aria-label^="Geotwin"]',

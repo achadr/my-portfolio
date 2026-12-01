@@ -23,13 +23,13 @@ export default function About() {
         >
             <SectionHeading> About me</SectionHeading>
             <p className='mb-3'>
-                After earning my software engineering degree, I dove into front-end development—and haven&apos;t looked back. Over the past 4+ years, I&apos;ve built everything from internal management tools to geospatial platforms, with React and TypeScript as my weapons of choice.
+                I&apos;m a software engineer who fell for the front end. For 4+ years I&apos;ve built interfaces for data that&apos;s hard to read: maps of millions of points at Geotwin, a 3D view of the heart, apps for insurance and gaming clients as a freelancer.
             </p>
             <p className='mb-3'>
-                Here&apos;s what gets me excited: that moment when a complex problem finally clicks. It&apos;s like solving a puzzle where the reward is clean, working code. My stack centers around React, Node.js, TypeScript, and MongoDB, with a special focus on map visualizations using DeckGL.
+                What I like most is the moment a dense dataset becomes something you can understand at a glance. Lately I&apos;ve been going further down the stack, to the API and the cloud, preparing the Google Associate Cloud Engineer certification.
             </p>
             <p>
-                Outside the code editor, I&apos;m fascinated by{" "}
+                Away from the screen, I look up at{" "}
                 {/* the cosmos opens the 3D room straight on the telescope (Horizon): where I'm heading */}
                 <button
                     type="button"
@@ -40,7 +40,7 @@ export default function About() {
                     the cosmos
                     <BsStars aria-hidden="true" className="self-center text-sm transition group-hover:rotate-12 group-hover:scale-110" />
                 </button>
-                , competitive in video games, and currently on a mission to master guitar. These passions fuel my creativity and keep my problem-solving skills sharp.
+                , play video games competitively, and I&apos;m learning classical guitar, slowly.
             </p>
     </motion.section>
     

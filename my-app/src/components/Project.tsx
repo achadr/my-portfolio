@@ -3,11 +3,15 @@ import React, {useRef} from 'react'
 import Image from 'next/image'
 import { projectsData } from '../../lib/data'
 import { useScroll,motion, useTransform } from 'framer-motion'
+import { BsLightbulb, BsLightningCharge, BsTools } from 'react-icons/bs'
 
 type ProjectProps = typeof projectsData[number] & { anchorId?: string }
 export default function Project({
     title,
     description,
+    why,
+    built,
+    hard,
     tags,
     imageUrl,
     url,
@@ -54,10 +58,27 @@ export default function Project({
                                                    sm:text-2xl'>
                                         {title}
                                     </h3>
-                                    <p className='mt-2 text-sm leading-relaxed text-gray-700
-                                                  sm:text-base sm:mt-3'>
+                                    <p className='mt-2 leading-relaxed text-gray-700
+                                                  sm:mt-3'>
                                         {description}
                                     </p>
+                                    {/* why I built it, what I built, and the hard part: one short line each, skimmable by their icons */}
+                                    <ul className='mt-4 grid gap-2.5 text-sm leading-snug text-gray-700'>
+                                        {[
+                                            { label: 'Why', text: why, Icon: BsLightbulb, tile: 'bg-amber-100 text-amber-700' },
+                                            { label: 'Built', text: built, Icon: BsTools, tile: 'bg-indigo-100 text-indigo-700' },
+                                            { label: 'Hard part', text: hard, Icon: BsLightningCharge, tile: 'bg-rose-100 text-rose-700' },
+                                        ].map(({ label, text, Icon, tile }) => (
+                                            <li key={label} className='flex items-start gap-2.5'>
+                                                <span aria-hidden="true" className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${tile}`}>
+                                                    <Icon />
+                                                </span>
+                                                <span className='pt-1'>
+                                                    <b className='font-semibold text-gray-900'>{label}:</b> {text}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                                 <ul className='flex flex-wrap mt-4 gap-2
                                                sm:mt-6'>

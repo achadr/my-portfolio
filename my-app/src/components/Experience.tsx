@@ -90,7 +90,7 @@ export default function Experience() {
                                 fontSize : "1.5rem"
                             }}
                         >
-                            <h3 className='font-semibold capitalize'>
+                            <h3 className='font-semibold'>
                                 {experience.title}
                             </h3>
                             <p className='font-normal !mt-0'>
@@ -99,6 +99,18 @@ export default function Experience() {
                             <p className='!mt-1 !font-normal text-gray-700'>
                                 {experience.description}
                             </p>
+                            {experience.highlights && (
+                                <ul className='mt-2 list-disc space-y-1 pl-5 text-[0.95rem] text-gray-700'>
+                                    {experience.highlights.map((h) => (
+                                        <li key={h}>{h}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {experience.stack && (
+                                <p className='!mt-2 !text-sm !font-normal text-gray-600'>
+                                    <span className='font-medium text-gray-800'>Stack:</span> {experience.stack}
+                                </p>
+                            )}
                         </VerticalTimelineElement>
                     </React.Fragment>
                 ))
