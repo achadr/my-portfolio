@@ -15,8 +15,11 @@ export const profile = {
   cv: "/ACHRAF-BOUGATTAYA-CV_EN.pdf",
   linkedin: SOCIAL.linkedin,
   github: SOCIAL.github,
+  role: "full-stack developer with a front-end focus: maps, 3D and data viz",
   pitch:
-    "From internal management tools to geospatial platforms, I build interactive web apps and map visualisations with React and TypeScript.",
+    "I turn dense data into interfaces people enjoy using: React, TypeScript, DeckGL, Three.js. 4+ years on the front end, and at ease down to the API and the cloud.",
+  // TODO(achraf): confirm the exact wording
+  availability: "Open to freelance and full-time roles · Paris or remote",
 } as const;
 
 export type SkillName = (typeof skillsData)[number];

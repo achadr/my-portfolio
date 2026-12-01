@@ -85,11 +85,7 @@ export default function Intro() {
             initial={{ opacity:0, y: 100}}
             animate={{ opacity:1, y: 0}}
             >
-        <span className="font-bold">Hello, I&apos;m Achraf.</span> I&apos;m a{" "}
-        <span className="font-bold">front-end developer</span> with{" "}
-        <span className="font-bold">4+ years</span> of experience. I enjoy
-        building <span className="italic">sites & apps</span>. My main focus is{" "}
-        <span className="underline">React</span>.
+            <span className="font-bold">{profile.name}</span>, {profile.role}.
         </motion.h1>
 
         <motion.p
@@ -100,6 +96,19 @@ export default function Intro() {
         >
             {profile.pitch}
         </motion.p>
+
+        {/* the first thing a recruiter asks: am I available, and for what */}
+        <motion.div
+            className="flex justify-center px-4"
+            initial={{ opacity:0, y: 40}}
+            animate={{ opacity:1, y: 0}}
+            transition={{ delay: 0.08 }}
+        >
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-sm text-emerald-800">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
+                {profile.availability}
+            </p>
+        </motion.div>
 
         <motion.div
             className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
@@ -117,7 +126,7 @@ export default function Intro() {
                     setTimeOfLastClick(Date.now())
                   }}
                 >
-                    Contact me Here <BsArrowRight className='opacity-70 group-hover:translate-x-2 transition'/>
+                    Contact me <BsArrowRight className='opacity-70 group-hover:translate-x-2 transition'/>
             </Link>
             <a
                 className='group bg-white px-7 py-3 flex items-center gap-2 rounded-full focus:scale-110 hover:scale-110 hover:cursor-pointer active:scale-105 transition border border-black/10'
