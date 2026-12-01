@@ -139,9 +139,9 @@ export const projectsData = [
   {
     title: "ECG 3D Visualization",
     description: "See the heart's electrical activity in 3D, next to a live 500 Hz ECG.",
-    why: "Push my 3D skills on a field far from mine, cardiology.",
-    built: "A 3D point cloud around a heart, synced with a 500 Hz ECG.",
-    hard: "500 points in one instanced mesh, a single draw call.",
+    why: "A med-tech technical test I took much further than the brief.",
+    built: "A live 3D point cloud on a heart, to hover, select and pin, next to a 500 Hz ECG monitor.",
+    hard: "Every live point in one instanced mesh: a single draw call, nothing recreated each second.",
     tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "uPlot", "Vitest"],
     imageUrl: ecg3dImg,
     url: "https://ecg-3d-visualization.vercel.app/",
