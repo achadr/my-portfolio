@@ -1,4 +1,4 @@
-import { experiencesData, projectsData, skillsData } from "./data";
+import { experiencesData, projectsData, skillsData, type Experience } from "./data";
 import type { SkillName } from "./content";
 
 // Whole-word, case-insensitive match so "Git" does not match "digital"
@@ -16,18 +16,20 @@ export function projectsUsing(skill: SkillName) {
     .filter(({ project }) => project.tags.some((tag) => mentions(tag, skill)));
 }
 
+// Everything written about an experience, so a skill named in a highlight or the stack counts too.
+const experienceText = (experience: Experience) =>
+  [experience.title, experience.description, ...(experience.highlights ?? []), experience.stack ?? ""].join(" ");
+
 export function experiencesUsing(skill: SkillName) {
   return experiencesData
     .map((experience, index) => ({ experience, index }))
-    .filter(({ experience }) =>
-      mentions(`${experience.title} ${experience.description}`, skill)
-    );
+    .filter(({ experience }) => mentions(experienceText(experience), skill));
 }
 
 /** Skills (from the skills list) that an experience entry mentions. */
 export function skillsInExperience(index: number): SkillName[] {
   const experience = experiencesData[index];
   if (!experience) return [];
-  const text = `${experience.title} ${experience.description}`;
+  const text = experienceText(experience);
   return skillsData.filter((skill) => mentions(text, skill));
 }

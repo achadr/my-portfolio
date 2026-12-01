@@ -35,105 +35,146 @@ export const links = [
   },
 ] as const;
 
-export const experiencesData = [
+// Each step: a one-line summary (description), then what I did (highlights) and the stack.
+// The career map shows the summary; the timeline shows everything.
+export type Experience = {
+  title: string;
+  location: string;
+  description: string;
+  highlights?: readonly string[];
+  stack?: string;
+  icon: React.ReactNode;
+  date: string;
+};
+
+export const experiencesData: readonly Experience[] = [
   {
-    title: "Freelance Full-Stack Developer",
-    location: "France",
+    title: "Freelance full-stack developer",
+    location: "France · remote",
     description:
-      "Working as a freelance full-stack developer, designing and building modern web applications for clients from brief to production. Implementing React/TypeScript frontends with component libraries and responsive design. Developing Node.js APIs and integrations (REST/GraphQL), automating testing and CI/CD. Building interactive maps and dashboards with data visualization libraries.",
+      "SaaS and web apps for clients in insurance, gaming and digital services, from architecture to production.",
+    highlights: [
+      "Built React and TypeScript interfaces on top of FastAPI services: secure REST APIs for business data and real-time flows.",
+      "Built the webhook integrations that connect client apps to third-party services, and added maps with Leaflet and Mapbox.",
+      "Automated unit, integration and end-to-end tests (Jest, Pytest, Cypress), shipped through GitHub Actions to Docker and Kubernetes.",
+    ],
+    stack: "React, TypeScript, Python (FastAPI), REST, Docker, Kubernetes, GitHub Actions",
     icon: React.createElement(FaReact),
-    date: "2025 - Present",
+    date: "May 2025 - Present",
   },
   {
-    title: "Front-end developer",
+    title: "Lead front-end developer · Geotwin",
     location: "Paris",
     description:
-      "I worked as a front-end developer for Geotwin. My mission was developing and maintaining the Geotwin platform, the landing page project, and managing external developers while reviewing their committed code. My stack includes React, Gatsby, TypeScript, Ant Design, DeckGL, and ArangoDB. I'm also open to full-stack opportunities.",
+      "Lead developer of a platform to explore synthetic populations: millions of geospatial data points, used by urban planners, local authorities and researchers.",
+    highlights: [
+      "Built the platform's main front-end in React and kept maps of millions of points smooth with DeckGL (WebGL) and Mapbox.",
+      "Cut the map's first load from 5 s to 2 s by caching data in the browser instead of calling the API every time.",
+      "Cut PDF report generation from 18 s to 5 s, and made it instant when the data is already loaded.",
+      "Added the analysis tools: charts with Recharts and D3.js, area calculations with Turf.js, PDF reports exported from the map.",
+      "Worked on the Go back-end (REST APIs) and on deployments to Kubernetes through Docker images and CI/CD.",
+      "Led the external developers on the project: split the work and reviewed every pull request.",
+    ],
+    stack: "React, TypeScript, Redux, DeckGL, Mapbox, D3.js, Go, Docker, Kubernetes, ArangoDB, Gatsby",
     icon: React.createElement(FaReact),
-    date: "2021 - 2024",
+    date: "Aug 2021 - Jan 2025",
   },
   {
-    title: "Full-stack developer internship · Datascio",
-    location: "Ile-de-France",
+    title: "Full-stack developer intern · Datascio",
+    location: "Île-de-France",
     description:
-      "6-month internship as a full-stack developer, building a POC for managing data using a pipeline.",
+      "A visual editor, drawn on canvas with Konva, to design a data warehouse's star schema and its extract-and-transform steps, backed by a GraphQL API on MongoDB.",
+    stack: "React, Apollo, GraphQL, Node.js, MongoDB, Konva, Docker",
     icon: React.createElement(CgWorkAlt),
     date: "Mar 2020 - Sep 2020",
   },
   {
-    title: "Master's degree · IAE Rouen",
-    location: "Rouen",
+    title: "Master's in Management & Business Administration · IAE Rouen",
+    location: "Université de Rouen",
     description:
-      "Dual-competence master's degree.",
+      "A business degree on top of engineering: I can talk product, budget and deadlines with non-developers.",
     icon: React.createElement(LuGraduationCap),
     date: "2019 - 2020",
   },
   {
-    title: "Front-end developer internship · Orange",
+    title: "Front-end developer intern · Orange",
     location: "Arcueil",
     description:
-      "6-month internship as a front-end developer, building an internal user interface for managers.",
+      "A single portal to monitor every app of Orange's B2B store, with alerts as soon as one misbehaves.",
+    stack: "React, Python, Elasticsearch, Kibana, Prometheus, Nginx",
     icon: React.createElement(CgWorkAlt),
     date: "Mar 2019 - Sep 2019",
   },
   {
-    title: "Erasmus exchange · Télécom SudParis",
+    title: "Erasmus year · Télécom SudParis",
     location: "Évry",
     description:
-      "Erasmus exchange at Télécom SudParis, during my engineering studies.",
+      "High Tech Imaging track, during the last year of my engineering degree.",
     icon: React.createElement(LuGraduationCap),
     date: "2018 - 2019",
   },
   {
-    title: "Engineering degree · INPT",
+    title: "Engineering degree in IT · INPT",
     location: "Rabat",
     description:
-      "Engineering school. I obtained my engineering degree.",
+      "Five-year engineering degree in computer science (Master's level).",
     icon: React.createElement(LuGraduationCap),
     date: "2016 - 2019",
   },
-] as const;
+];
 
+// Each project: a one-line pitch (description), then one short line each for why I built it, what I built and the hard part.
 export const projectsData = [
   {
+    title: "City Analyzer",
+    description: "Draw any area on a map and see who lives there.",
+    why: "A light, public version of my Geotwin work, for clients to try.",
+    built: "Draw any shape on a map, get its population and demographics in charts.",
+    hard: "Geospatial maths in the browser with Turf.js, answers in milliseconds.",
+    tags: ["React", "TypeScript", "Mapbox GL", "Recharts", "Turf.js"],
+    imageUrl: cityAnalyzerImg,
+    url: "https://city-analyzer.vercel.app/",
+  },
+
+  {
     title: "ECG 3D Visualization",
-    description:
-      "Medical visualization prototype: a real-time 3D point cloud around a heart, with point selection and pinning, and a 500 Hz ECG monitor. One instanced mesh, tested with Vitest.",
+    description: "See the heart's electrical activity in 3D, next to a live 500 Hz ECG.",
+    why: "Push my 3D skills on a field far from mine, cardiology.",
+    built: "A 3D point cloud around a heart, synced with a 500 Hz ECG.",
+    hard: "500 points in one instanced mesh, a single draw call.",
     tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "uPlot", "Vitest"],
     imageUrl: ecg3dImg,
     url: "https://ecg-3d-visualization.vercel.app/",
   },
   {
-    title: "GitInsights",
-    description:
-      "AI-powered repository analysis dashboard providing insights about code quality, security, and performance with intelligent file analysis and detailed reporting.",
-    tags: ["React", "Node.js", "Express", "Claude AI", "Recharts", "Tailwind"],
-    imageUrl: gitInsightsImg,
-    url: "https://git-insights-frontend.vercel.app/",
-  },
-  {
     title: "MCP Hub",
-    description:
-      "A platform for discovering musician concerts and performances by location. Features event search, detailed performance information, and location-based filtering.",
+    description: "Musicians & Concerts Platform: find where your favourite artists played, and when they're coming to your town.",
+    why: "As a music fan, I wanted to know where my favourite artists play.",
+    built: "A React front and an Express API with search and location filters.",
+    hard: "Merging events from several sources without duplicates, and searching by distance.",
     tags: ["TypeScript", "React", "Express", "Vite", "Node.js"],
     imageUrl: mcpHubImg,
     url: "https://mcp-learning-hub.vercel.app/",
   },
   {
+    title: "GitInsights",
+    description: "Paste a GitHub repository, get a code review of it in about 10 seconds.",
+    why: "Learn to build on an AI model's API, and watch my own repositories.",
+    built: "A Node.js API that asks Claude to grade quality, security and performance.",
+    hard: "Choosing which files to send, so large repositories fit in the model's context.",
+    tags: ["React", "Node.js", "Express", "Claude AI", "Recharts", "Tailwind"],
+    imageUrl: gitInsightsImg,
+    url: "https://git-insights-frontend.vercel.app/",
+  },
+  {
     title: "CV Maker",
-    description:
-      "Professional resume builder with 8 customizable templates, live preview, and PDF export. Features auto-save, template customization, and localStorage persistence.",
+    description: "Write your CV once, switch between 8 templates, export a clean PDF.",
+    why: "I struggled to make a good-looking CV, so I built the tool I wanted.",
+    built: "8 templates, live preview and auto-save, all in the browser.",
+    hard: "A PDF that matches the on-screen preview, page breaks included.",
     tags: ["React", "Vite", "Tailwind", "Zustand", "PDF Renderer"],
     imageUrl: cvMakerImg,
     url: "https://cv-maker-xi-dun.vercel.app/",
-  },
-  {
-    title: "City Analyzer",
-    description:
-      "Interactive map visualization tool for analyzing city demographics and population data with drawing tools, geospatial analysis, and detailed charts.",
-    tags: ["React", "TypeScript", "Mapbox GL", "Recharts", "Turf.js"],
-    imageUrl: cityAnalyzerImg,
-    url: "https://city-analyzer.vercel.app/",
   },
 ] as const;
 
