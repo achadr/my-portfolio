@@ -17,9 +17,21 @@ const CX = 400
 const CY = 262
 /** Size of the tree drawing, shared with the small preview of the explorer card. */
 export const TREE_VIEW = { W, H, CX, CY } as const
-// Where each group sits around the centre (degrees, 0 = right, -90 = up).
-// The two top groups are spread wide enough for 9 and 7 skills without their labels meeting.
-const GROUP_ANGLES = [-155, -25, 90]
+// One family per corner, in the order of `skillGroups`: front-end, 3D & viz, back-end, tools.
+// angle: where the family sits around the centre (degrees, 0 = right, -90 = up);
+// spread: how wide its skills fan out (radians). Tuned so no label meets another.
+const GROUP_LAYOUT = [
+    { angle: -140, spread: 2.2 },
+    { angle: -40, spread: 2.3 },
+    { angle: 140, spread: 1.8 },
+    { angle: 40, spread: 1.8 },
+]
+// distance from the centre to a family, horizontally and vertically (the drawing is wider than tall)
+const GROUP_RX = 180
+const GROUP_RY = 100
+// skills sit on two rings around their family; crowded families alternate between them
+const LEAF_INNER = 130
+const LEAF_OUTER = 180
 
 /**
  * Selecting a skill makes the related projects and career steps appear as
@@ -42,17 +54,14 @@ const r2 = (v: number) => Math.round(v * 100) / 100
 
 export function buildLayout(): Branch[] {
     return skillGroups.map((group, gi) => {
-        const angle = (GROUP_ANGLES[gi] * Math.PI) / 180
-        const x = r2(CX + 125 * Math.cos(angle))
-        const y = r2(CY + 118 * Math.sin(angle))
+        const { angle: deg, spread } = GROUP_LAYOUT[gi % GROUP_LAYOUT.length]
+        const angle = (deg * Math.PI) / 180
+        const x = r2(CX + GROUP_RX * Math.cos(angle))
+        const y = r2(CY + GROUP_RY * Math.sin(angle))
         const n = group.skills.length
-        const spread = n > 6 ? 2.4 : n > 4 ? 2.0 : 1.5
-        // Crowded groups alternate between an inner and an outer ring so labels never collide.
-        const inner = n >= 6 ? 98 : 105
-        const outer = n > 7 ? 156 : 138
         const leaves = group.skills.map((skill, i) => {
             const phi = angle + spread * (n > 1 ? i / (n - 1) - 0.5 : 0)
-            const r = n >= 6 && i % 2 === 1 ? outer : inner
+            const r = n >= 6 && i % 2 === 1 ? LEAF_OUTER : LEAF_INNER
             return {
                 skill,
                 x: r2(x + r * Math.cos(phi)),
