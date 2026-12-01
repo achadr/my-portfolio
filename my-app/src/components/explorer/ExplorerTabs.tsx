@@ -39,11 +39,19 @@ export default function ExplorerTabs() {
     const { openRoom } = useRoom()
     const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext()
 
+    // While a tapped tab scrolls the cards to its card, the scroll position must not drive the tabs:
+    // it passes through the other cards on the way, and the marker would go back and forth.
+    const scrollTarget = useRef<{ left: number; until: number } | null>(null)
+
     const show = useCallback((i: number) => {
         const track = trackRef.current
         const panel = track?.children[i] as HTMLElement | undefined
         if (!track || !panel) return
-        track.scrollTo({ left: panel.offsetLeft - track.offsetLeft - (track.clientWidth - panel.clientWidth) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' })
+        const max = track.scrollWidth - track.clientWidth
+        const left = Math.max(0, Math.min(max, panel.offsetLeft - track.offsetLeft - (track.clientWidth - panel.clientWidth) / 2))
+        // the lock ends when the cards arrive, or after a second whatever happens
+        scrollTarget.current = { left, until: performance.now() + 1000 }
+        track.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' })
         setActive(i)
     }, [])
 
@@ -55,15 +63,26 @@ export default function ExplorerTabs() {
         const onScroll = () => {
             cancelAnimationFrame(raf)
             raf = requestAnimationFrame(() => {
+                const target = scrollTarget.current
+                if (target) {
+                    if (Math.abs(track.scrollLeft - target.left) > 2 && performance.now() < target.until) return
+                    scrollTarget.current = null
+                }
                 const first = track.children[0] as HTMLElement | undefined
                 if (!first) return
                 setActive(Math.max(0, Math.min(TABS.length - 1, Math.round(track.scrollLeft / (first.clientWidth + GAP)))))
             })
         }
+        // a finger on the cards takes over from a tapped tab
+        const release = () => {
+            scrollTarget.current = null
+        }
         track.addEventListener('scroll', onScroll, { passive: true })
+        track.addEventListener('pointerdown', release, { passive: true })
         return () => {
             cancelAnimationFrame(raf)
             track.removeEventListener('scroll', onScroll)
+            track.removeEventListener('pointerdown', release)
         }
     }, [])
 
@@ -119,7 +138,7 @@ export default function ExplorerTabs() {
             <div role="tablist" aria-label="Explore my profile" className="relative grid grid-cols-3 rounded-full border border-black/10 bg-white p-1 shadow-[0_4px_12px_rgba(17,24,39,0.05)]">
                 <span
                     aria-hidden="true"
-                    className="absolute bottom-1 left-1 top-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-gray-900 transition-transform duration-300 ease-[cubic-bezier(.3,1.3,.5,1)] motion-reduce:transition-none"
+                    className="absolute bottom-1 left-1 top-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-gray-900 transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     style={{ transform: `translateX(${active * 100}%)` }}
                 />
                 {TABS.map((t, i) => (
