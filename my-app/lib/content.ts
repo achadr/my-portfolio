@@ -18,8 +18,7 @@ export const profile = {
   role: "full-stack developer with a front-end focus: maps, 3D and data viz",
   pitch:
     "I turn dense data into interfaces people enjoy using: React, TypeScript, DeckGL, Three.js. 4+ years on the front end, and at ease down to the API and the cloud.",
-  // TODO(achraf): confirm the exact wording
-  availability: "Open to freelance and full-time roles · Paris or remote",
+  availability: "Available now · freelance or full-time · Paris or remote",
 } as const;
 
 export type SkillName = (typeof skillsData)[number];
